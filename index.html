@@ -3,69 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Management Dashboard</title>
+    <title>TaskFlow - Task Management</title>
     <link rel="stylesheet" href="Style.css">
 </head>
 <body>
 
-    <div class="dashboard">
+<div class="dashboard">
 
-        <aside class="sidebar">
-            <h2>TaskFlow</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>TaskFlow</h2>
 
-            <nav>
-                <a href="#" class="active">Dashboard</a>
-                <a href="#">My Tasks</a>
-                <a href="#">Projects</a>
-                <a href="#">Settings</a>
-            </nav>
-        </aside>
+        <nav>
+            <a href="#" class="active" data-view="all">Dashboard</a>
+            <a href="#" data-view="pending">My Tasks</a>
+            <a href="#" data-view="completed">Completed</a>
+        </nav>
 
-        <main class="main-content">
+        <button id="themeToggle" class="theme-toggle">
+            🌙 Dark Mode
+        </button>
+    </aside>
 
-            <header>
-                <div>
-                    <h1>My Dashboard</h1>
-                    <p>Manage your tasks efficiently.</p>
-                </div>
-                <span class="user">N</span>
-            </header>
+    <!-- Main Content -->
+    <main class="main-content">
 
-            <section class="stats">
-                <div class="stat-card">
-                    <p>Total Tasks</p>
-                    <h2 id="totalTasks">0</h2>
-                </div>
+        <!-- Header -->
+        <header>
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Manage your tasks efficiently.</p>
+            </div>
 
-                <div class="stat-card">
-                    <p>Pending</p>
-                    <h2 id="pendingTasks">0</h2>
-                </div>
+            <span class="user">N</span>
+        </header>
 
-                <div class="stat-card">
-                    <p>Completed</p>
-                    <h2 id="completedTasks">0</h2>
-                </div>
-            </section>
+        <!-- Statistics -->
+        <section class="stats">
 
-            <section class="task-section">
-                <h2>My Tasks</h2>
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
 
-                <div class="add-task">
-                    <input
-                        type="text"
-                        id="taskInput"
-                        placeholder="Enter a new task..."
-                    >
-                    <button id="addTaskBtn">+ Add Task</button>
-                </div>
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
 
-                <div id="taskList"></div>
-            </section>
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
 
-        </main>
-    </div>
+        </section>
 
-    <script src="Script.js"></script>
+        <!-- Progress -->
+        <section class="progress-section">
+            <div class="section-heading">
+                <h2>Productivity Overview</h2>
+                <span id="progressText">0% completed</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Task Management -->
+        <section class="task-section">
+
+            <div class="section-heading">
+                <h2 id="taskHeading">My Tasks</h2>
+                <span class="task-label">Stay organized</span>
+            </div>
+
+            <!-- Add Task -->
+            <div class="add-task">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter a new task..."
+                >
+
+                <select id="priorityInput">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="dueDateInput">
+
+                <button id="addTaskBtn">+ Add Task</button>
+            </div>
+
+            <!-- Search -->
+            <div class="task-controls">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+                <select id="filterInput">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+            </div>
+
+            <!-- Task List -->
+            <div id="taskList"></div>
+
+            <p id="emptyMessage" class="empty-message">
+                No tasks found. Add a task to get started!
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="Script.js"></script>
+
 </body>
 </html>
