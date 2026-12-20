@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Dashboard</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>TaskFlow</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Tasks</a>
+                <a href="#">Projects</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Manage your tasks efficiently.</p>
+                </div>
+                <span class="user">N</span>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <h2>My Tasks</h2>
+
+                <div class="add-task">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                    >
+                    <button id="addTaskBtn">+ Add Task</button>
+                </div>
+
+                <div id="taskList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="Script.js"></script>
+</body>
+</html>
